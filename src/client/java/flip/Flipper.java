@@ -28,7 +28,7 @@ import java.util.zip.GZIPInputStream;
 
 public class Flipper implements ClientModInitializer {
     // ---- tune these ----
-    static final long MIN_PROFIT = 500_000;
+    static final long MIN_PROFIT = 100_000;
     static final long MAX_COST = 20_000_000;
     static final double MIN_MARGIN = 0.10;   // profit / cost
     static final int MIN_LISTINGS = 5;       // skip thin markets
