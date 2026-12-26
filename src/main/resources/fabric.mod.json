@@ -4,6 +4,6 @@
   "version": "${version}",
   "name": "AH Flip",
   "environment": "client",
-  "entrypoints": { "client": ["flip.Flipper"] },
+  "entrypoints": { "client": ["flip.Flipper"], "modmenu": ["flip.ModMenuEntry"] },
   "depends": { "fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
 }
