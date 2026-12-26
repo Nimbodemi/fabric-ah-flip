@@ -64,7 +64,7 @@ public class Flipper implements ClientModInitializer {
             Thread t = new Thread(r, "ahflip-scanner");
             t.setDaemon(true);
             return t;
-        }).scheduleWithFixedDelay(this::scan, 5, 5, TimeUnit.SECONDS);
+        }).scheduleWithFixedDelay(this::scan, 5, 1, TimeUnit.SECONDS);
     }
 
     private static KeyMapping key(String name, int code) {
@@ -112,9 +112,9 @@ public class Flipper implements ClientModInitializer {
             Map<String, List<Listing>> market = new HashMap<>();
             collect(first, market);
             int total = first.get("totalPages").getAsInt();
-            for (int i = 1; i < total; i += 8) {
+            for (int i = 1; i < total; i += 20) {
                 List<CompletableFuture<JsonObject>> batch = new ArrayList<>();
-                for (int p = i; p < Math.min(i + 8, total); p++) batch.add(page(p));
+                for (int p = i; p < Math.min(i + 20, total); p++) batch.add(page(p));
                 batch.forEach(future -> collect(future.join(), market));
             }
             lastUpdated = updated;
